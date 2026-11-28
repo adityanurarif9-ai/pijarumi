@@ -8,6 +8,9 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
   const scope=new URL(self.registration.scope).pathname;
   const relative='./'+url.pathname.slice(scope.length);
+  if(relative==='./config.js'){
+    event.respondWith(fetch(event.request).then(async response=>{if(response.ok){const cache=await caches.open(CACHE);await cache.put(event.request,response.clone());}return response;}).catch(()=>caches.match(event.request,{ignoreSearch:true})));return;
+  }
   if(event.request.mode==='navigate'){
     event.respondWith(fetch(event.request).catch(()=>caches.match('./index.html')));return;
   }
