@@ -7,6 +7,7 @@
   <meta name="description" content="Belajar bahasa Inggris sedikit setiap hari bersama Pijarumi. Kuis seru, misi kecil, dan banyak momen aha!">
   <title>Pijarumi — Nyalakan rasa ingin tahumu</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refresh.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -33,17 +34,19 @@
       <button class="nav-item active" data-page="belajar"><span class="nav-icon">▦</span> Belajar <span class="nav-dot"></span></button>
       <button class="nav-item" data-page="kosakata"><span class="nav-icon">▤</span> Koleksi kata</button>
       <button class="nav-item" data-page="pencapaian"><span class="nav-icon">☆</span> Pencapaian</button>
+      <button class="nav-item account-nav" data-account><span class="nav-icon">☺</span> Akun</button>
     </nav>
     <div class="sidebar-bottom"><div class="mini-mascot"><svg><use href="#lumi"/></svg></div><strong>Pelan-pelan, jadi bisa.</strong><p>Satu langkah kecilmu<br>berarti hari ini.</p><span class="tiny-stars">✧ &nbsp; ✦ &nbsp; ✧</span></div>
-    <div class="profile"><span class="avatar">K</span><div><strong>Penjelajah baru</strong><small>English • Pemula</small></div><span class="profile-star">✦</span></div>
+    <button class="profile" data-account aria-label="Buka akun"><span class="avatar">K</span><span><strong id="profile-name">Penjelajah baru</strong><small id="profile-status">Mode tamu · Masuk akun</small></span><span class="profile-star">✦</span></button>
   </aside>
   <main>
-    <header class="topbar"><div class="breadcrumb">Ruang belajar <span>/</span> <strong id="page-label">Bahasa Inggris</strong></div><div class="top-stats"><span class="language"><span>🇬🇧</span> English</span><span class="stat" title="Hari belajar berturut-turut">🔥 <b id="streak-count">0</b></span><span class="stat purple" title="Total XP">✦ <b id="xp-count">0</b> <small>XP</small></span></div></header>
+    <header class="topbar"><div class="breadcrumb">Ruang belajar <span>/</span> <strong id="page-label">Bahasa Inggris</strong></div><div class="top-stats"><span class="language"><span>🇬🇧</span> English</span><span class="stat" title="Hari belajar berturut-turut">🔥 <b id="streak-count">0</b></span><span class="stat purple" title="Total XP">✦ <b id="xp-count">0</b> <small>XP</small></span><button class="header-account" data-account aria-label="Buka akun">☺</button></div></header>
     <div class="workspace">
       <section id="belajar" class="page active">
-        <div class="page-heading"><div><div class="eyebrow">A LITTLE EVERY DAY</div><h1>Langkah kecil, <span>pijar besar.</span></h1><p>Bahasa Inggris jadi lebih dekat. Yuk, mulai petualanganmu!</p></div><span class="heading-doodle">✧</span></div>
+        <div class="page-heading"><div><div class="eyebrow">YOUR DAILY DOSE OF ENGLISH</div><h1>A little practice.<br><span>A brighter you.</span></h1><p>Bahasa Inggris, satu petualangan kecil setiap hari.</p></div><div class="heading-stamp"><span>✳</span><small>SMALL STEPS<br>BIG GLOW</small></div></div>
         <div class="content-grid"><div class="learning-column">
-          <section class="hero"><div class="hero-copy"><span class="pill">TEMAN BELAJAR BARUMU</span><h2>Hi, aku Lumi!<br>Siap bersinar hari ini?</h2><p>Cukup 5 menit untuk menemukan<br>hal baru. Aku temani, ya!</p><button class="primary" id="continue-button">Mulai belajar <span>✦</span></button></div><div class="hero-art"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="hello-bubble">Hello, you! <span>👋</span></span><svg class="lumi-large" role="img" aria-label="Lumi si kunang-kunang ungu"><use href="#lumi"/></svg><span class="mascot-shadow"></span></div></section>
+          <section class="hero"><div class="hero-copy"><span class="pill">5 MENIT UNTUK DIRIMU</span><h2>Petualanganmu<br>dimulai dari hello.</h2><p>Kenalan dengan kata baru,<br>kumpulkan pijar, jadi makin bisa.</p><button class="primary" id="continue-button">Mulai belajar <span>✦</span></button><span class="hero-caption">Bersama Lumi, teman belajarmu.</span></div><div class="hero-art"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="hello-bubble">You got this! <span>✦</span></span><svg class="lumi-large" role="img" aria-label="Lumi si kunang-kunang ungu"><use href="#lumi"/></svg><span class="mascot-shadow"></span></div></section>
+          <div class="quick-stats"><div><span class="quick-icon">◷</span><span><strong>5 menit</strong><small>Waktu untuk belajar</small></span></div><div><span class="quick-icon">▤</span><span><strong>25 ungkapan</strong><small>Untuk langkah pertamamu</small></span></div><div><span class="quick-icon">✦</span><span><strong>Level A1</strong><small>Mulai dari dasar</small></span></div></div>
           <div class="journey-heading"><div><h2>Petualangan belajarmu</h2><p>Setiap titik, satu hal baru untukmu.</p></div><span class="level-tag">LEVEL A1</span></div>
           <section class="unit"><div class="unit-header"><span class="unit-icon">☀</span><div><span class="eyebrow">UNIT 01</span><h3>Langkah pertama</h3><p>Sapaan, kata sederhana, dan awal yang seru.</p></div><span id="unit-progress" class="unit-progress">0 / 5</span></div><div id="lesson-path" class="lesson-path"></div><div class="unit-footer"><span>✧</span> Semua yang hebat dimulai dari “hello”.</div></section>
         </div><aside class="right-column">
