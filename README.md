@@ -10,6 +10,7 @@
 - 5 pelajaran / 25 soal: sapaan, perkenalan, warna, angka, makanan dan minuman.
 - Minimal 3 jawaban benar membuka pelajaran berikutnya. XP, target 30 XP harian, streak, koleksi kata, dan lencana.
 - Login, daftar, dan pemulihan kata sandi melalui Supabase Auth. Kata sandi dikirim langsung ke Supabase dan tidak disimpan oleh kode aplikasi.
+- Pendaftaran selalu menampilkan langkah verifikasi email, bukan membuka halaman belajar. Akun yang belum memiliki `email_confirmed_at` tetap tertahan. Ada kirim ulang email verifikasi dan tombol lupa kata sandi di halaman login.
 - Progres masing-masing akun dipisahkan. Progres tamu dari versi terdahulu tetap bisa dibawa ke akun lewat pilihan saat login.
 - Hasil latihan offline disimpan sebagai event dengan UUID; sinkronisasi menggabungkan event tanpa menghitung ulang event yang sama.
 - PWA dengan manifest, ikon, mode standalone, dan cache materi offline. Pengucapan mengikuti ketersediaan suara perangkat.

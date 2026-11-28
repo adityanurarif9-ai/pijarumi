@@ -3,7 +3,9 @@
   const dialog=document.querySelector('#auth-dialog');
   const content=document.querySelector('#auth-content');
   const config=window.PIJARUMI_CONFIG||{};
+  const emailRedirectTo=new URL('./',location.href).href;
   let client=null,user=null,mode='login',busy=false,importGuest=false;
+  let signupInProgress=false,verificationEmail='',resendAfter=0;
   let syncRunning=false,syncAgain=false,accountGeneration=0;
   let status='Progres disimpan di perangkat ini.';
   if(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.supabaseUrl||'')&&config.supabasePublishableKey){
@@ -28,6 +30,13 @@
   }
   function setStatus(text){status=text;updateProfile();}
   function renderAuth(){
+    if(mode==='verify'&&!user){
+      content.innerHTML=`<span class="dialog-symbol">✉</span><div class="eyebrow">ONE LITTLE STEP TO GO</div><h2 id="auth-title">Verifikasi emailmu dulu.</h2><p>Jika pendaftaran berhasil, tautan verifikasi dikirim ke <strong>${escape(verificationEmail)}</strong>.</p><ol class="verify-steps"><li>Buka Gmail atau aplikasi emailmu.</li><li>Cari email verifikasi dari SakuPintar. Cek folder Spam juga, ya.</li><li>Klik tautan verifikasi, lalu kembali dan masuk.</li></ol><p class="info-box">Halaman belajar terbuka setelah email terverifikasi dan kamu masuk akun.</p><div id="auth-message" class="auth-message" role="status" aria-live="polite"></div><button class="primary full-width" id="verification-login">Sudah verifikasi? Masuk</button><button class="secondary full-width" id="resend-verification">Kirim ulang email verifikasi</button><p class="auth-note"><button class="text-button" id="change-email">Gunakan email lain</button></p>`;
+      document.querySelector('#verification-login').addEventListener('click',()=>{if(busy)return;mode='login';renderAuth();document.querySelector('#auth-email').value=verificationEmail;});
+      document.querySelector('#change-email').addEventListener('click',()=>{if(busy)return;mode='signup';renderAuth();});
+      document.querySelector('#resend-verification').addEventListener('click',resendVerification);
+      return;
+    }
     if(user&&mode!=='recovery'){
       content.innerHTML=`<div class="account-panel"><span class="account-avatar">☺</span><h2 id="auth-title">Pijarmu punya rumah.</h2><p>${escape(user.email||'Akun Pijarumi')}</p><p class="sync-status" id="sync-status">${escape(status)}</p><div class="account-actions"><button class="primary full-width" id="sync-now">Sinkronkan</button><button class="secondary full-width" id="logout-button">Keluar akun</button></div><p class="auth-footer">Progres akun tersimpan terpisah dari progres tamu. Login di perangkat lain untuk melanjutkan.</p></div>`;
       document.querySelector('#sync-now').addEventListener('click',()=>sync());
@@ -52,6 +61,16 @@
     if(error?.code==='user_already_exists')return 'Email sudah terdaftar. Coba masuk atau pulihkan kata sandimu.';
     return navigator.onLine?'Belum berhasil terhubung. Coba lagi sebentar.':'Kamu sedang offline. Login membutuhkan koneksi internet.';
   }
+  async function resendVerification(){
+    if(!client||busy||!verificationEmail)return;
+    if(Date.now()<resendAfter){message('Tunggu sebentar sebelum meminta email lagi. Periksa juga folder Spam.');return;}
+    if(!navigator.onLine){message('Sambungkan internet untuk mengirim ulang email verifikasi.',true);return;}
+    busy=true;const button=document.querySelector('#resend-verification');button.disabled=true;
+    try{
+      const {error}=await client.auth.resend({type:'signup',email:verificationEmail,options:{emailRedirectTo:emailRedirectTo}});if(error)throw error;
+      resendAfter=Date.now()+60000;message('Jika akun menunggu verifikasi, email akan dikirim ulang. Periksa Gmail dan folder Spam.');
+    }catch(error){message(friendlyError(error),true);}finally{busy=false;button.disabled=false;}
+  }
   async function submit(event){
     event.preventDefault();if(!client||busy)return;
     if(!navigator.onLine){message('Login membutuhkan internet. Materi tetap bisa dipakai offline.',true);return;}
@@ -62,21 +81,29 @@
     importGuest=Boolean(document.querySelector('#import-guest')?.checked);
     try{
       if(mode==='reset'){
-        const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});if(error)throw error;
+        const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo});if(error)throw error;
         message('Jika emailmu terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam.');
       }else if(mode==='recovery'){
         const {error}=await client.auth.updateUser({password});if(error)throw error;
         mode='login';updateAccess();renderAuth();window.pijarumi.notify('Kata sandi berhasil diperbarui.');
-      }else{
-        const result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await client.auth.signInWithPassword({email,password});
+      }else if(mode==='signup'){
+        signupInProgress=true;
+        const result=await client.auth.signUp({email,password,options:{emailRedirectTo:emailRedirectTo}});
         if(result.error)throw result.error;
-        if(result.data.session){await setUser(result.data.user,importGuest);dialog.close();window.pijarumi.notify('Selamat datang! Pijarmu siap dilanjutkan.');}
-        else message('Periksa emailmu untuk verifikasi akun. Setelah verifikasi, kembali ke sini dan masuk.');
+        verificationEmail=email;resendAfter=Date.now()+60000;mode='verify';
+        // A sign-up response never opens learning, even if the server returns a session.
+        if(result.data.session)await client.auth.signOut({scope:'local'});
+        await setUser(null);renderAuth();
+      }else{
+        const result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;
+        if(result.data.session&&result.data.user?.email_confirmed_at){await setUser(result.data.user,importGuest);dialog.close();window.pijarumi.notify('Selamat datang! Pijarmu siap dilanjutkan.');}
+        else{verificationEmail=email;mode='verify';await setUser(null);renderAuth();}
       }
-    }catch(error){if(generation===accountGeneration)message(friendlyError(error),true);}
-    finally{busy=false;const current=document.querySelector('#auth-submit');if(current){current.disabled=!client;current.textContent={login:'Masuk',signup:'Buat akun',reset:'Kirim tautan pemulihan',recovery:'Simpan kata sandi'}[mode];}}
+    }catch(error){if(generation===accountGeneration){if(error?.code==='email_not_confirmed'){verificationEmail=email;mode='verify';renderAuth();}else message(friendlyError(error),true);}}
+    finally{signupInProgress=false;busy=false;const current=document.querySelector('#auth-submit');if(current){current.disabled=!client;current.textContent={login:'Masuk',signup:'Buat akun',reset:'Kirim tautan pemulihan',recovery:'Simpan kata sandi'}[mode];}}
   }
   async function setUser(next,carry=false){
+    if(next&&!next.email_confirmed_at){verificationEmail=next.email||verificationEmail;mode='verify';next=null;}
     const nextId=next?.id||'guest';const changed=nextId!==window.pijarumi.getAccount();
     user=next||null;
     if(changed){accountGeneration++;window.pijarumi.switchAccount(nextId,carry);}
@@ -132,6 +159,7 @@
   window.addEventListener('offline',()=>{if(user)setStatus('Offline · perubahan tersimpan di perangkat dan menunggu koneksi.');});
   if(client){
     client.auth.onAuthStateChange((event,session)=>{
+      if(signupInProgress&&event==='SIGNED_IN')return;
       // Run outside the auth callback to avoid a session-lock deadlock.
       setTimeout(async()=>{
         if(event==='PASSWORD_RECOVERY'){

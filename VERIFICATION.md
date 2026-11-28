@@ -10,6 +10,7 @@ Run `npm ci`, `npm run build`, `npm run check`, and `npm test`.
 - PWA tests cover relative URLs for GitHub Pages, real 192/512 PNG sizes, complete precache assets, excluding auth/database traffic from caching, and offline navigation fallback.
 - Syntax checks cover the application, authentication, progress store, PWA controller, service worker, and local server.
 - Entry-flow tests cover login-first rendering, preventing dismissal before login, restoring a signed-in session, returning to login on sign-out, and opening password recovery before the dashboard.
+- Verification tests cover rejecting unconfirmed sessions, holding signup at the email-verification screen even if a session is returned, unconfirmed-login guidance, and the password-reset email redirect. Email delivery itself is not simulated as a successful real delivery.
 
 ## Backend checks performed
 
@@ -27,8 +28,10 @@ The refreshed desktop dashboard, account dialog, sign-up form, and real Supabase
 
 On 2026-11-28, the production URL `https://adityanurarif9-ai.github.io/pijarumi/` and local URL `http://127.0.0.1:5187/` were added through the Supabase dashboard. The dashboard confirmed “Successfully added 2 URLs” and showed three allowed URLs in total. The existing Saku_Pintar Site URL and redirect URL were preserved.
 
+The Auth settings endpoint confirms that email login is enabled, signup is enabled, and automatic email confirmation is disabled. The dashboard also shows custom SMTP enabled through Resend with sender name SakuPintar. Both signup confirmation and password-reset templates use `{{ .ConfirmationURL }}`. Existing sender credentials and shared templates were not changed. Callbacks use the canonical application directory, excluding the installed-PWA query string.
+
 ## Remaining manual checks
 
 - Complete an actual email verification and successful login using your own account; credentials are entered by the account owner.
 - Install on a physical Android/iPhone and test airplane-mode reopening after the first online load. Installation prompts differ by browser.
-- Check SMTP before inviting general users: Supabase's built-in email provider can restrict recipients and sending rates. See [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp).
+- Verify actual inbox delivery with your own address. Custom SMTP is configured, but provider acceptance, recipient delivery, and spam placement have not been tested by sending real emails.
