@@ -1,22 +1,74 @@
-# Pijarumi
+# Pijarumi ✳
 
-Aplikasi web belajar bahasa Inggris untuk pemula dengan antarmuka bahasa Indonesia dan Lumi si kunang-kunang.
+**A little practice. A brighter you.** Belajar bahasa Inggris bersama Lumi si kunang-kunang.
 
-## Menjalankan
-
-Pastikan Node.js tersedia. Buka terminal di folder ini, jalankan `npm run dev`, lalu buka http://127.0.0.1:5187. Tidak perlu menginstal dependensi.
-
-`index.html` juga bisa dibuka langsung untuk mencoba. Gunakan server lokal agar penyimpanan progres konsisten.
+[Buka aplikasi](https://adityanurarif9-ai.github.io/pijarumi/)
 
 ## Fitur
 
-- Lima pelajaran dengan total 25 soal: sapaan, perkenalan, warna, angka, makanan dan minuman.
-- Pelajaran berikutnya terbuka setelah minimal 3 dari 5 jawaban benar.
-- XP, target harian 30 XP, streak, koleksi kata, dan empat lencana pencapaian.
-- Progres tersimpan di localStorage browser perangkat yang sama. Belum ada akun atau sinkronisasi antarperangkat. Menghapus data situs juga menghapus progres.
-- Pengucapan memakai Speech Synthesis bawaan browser; ketersediaan suara bergantung pada browser dan perangkat.
-- Tampilan responsif, navigasi keyboard, dan dukungan reduced motion.
+- Tampilan desktop dan navigasi HP, dengan mode tamu yang bisa langsung dipakai.
+- 5 pelajaran / 25 soal: sapaan, perkenalan, warna, angka, makanan dan minuman.
+- Minimal 3 jawaban benar membuka pelajaran berikutnya. XP, target 30 XP harian, streak, koleksi kata, dan lencana.
+- Login, daftar, dan pemulihan kata sandi melalui Supabase Auth. Kata sandi dikirim langsung ke Supabase dan tidak disimpan oleh kode aplikasi.
+- Progres tamu dan masing-masing akun dipisahkan. Penggabungan progres tamu ke akun bersifat pilihan.
+- Hasil latihan offline disimpan sebagai event dengan UUID; sinkronisasi menggabungkan event tanpa menghitung ulang event yang sama.
+- PWA dengan manifest, ikon, mode standalone, dan cache materi offline. Pengucapan mengikuti ketersediaan suara perangkat.
 
-Font Google dimuat melalui internet; font sistem menjadi cadangan ketika offline. Tidak memakai API key atau backend. Materi dan progres lokal ada di `app.js`, desain di `style.css`.
+## Menjalankan di komputer
 
-Jika keluar sebelum pelajaran selesai, hasil pelajaran tersebut belum tersimpan. Latihan ulang tetap memberikan XP. Target harian dan streak mengikuti tanggal perangkat.
+Gunakan Node.js 24. Jalankan:
+
+```sh
+npm ci
+npm run dev
+```
+
+Buka http://127.0.0.1:5187. Port alternatif di PowerShell: `$env:PORT='5190'; npm run dev`.
+
+Gunakan server HTTP, bukan membuka file HTML langsung, untuk login, service worker, dan instalasi PWA. `cloud.bundle.js` disertakan agar pratinjau lokal juga bisa dimulai langsung dengan `node server.cjs`.
+
+```sh
+npm run build   # bundle SDK + ekspor static ke dist/
+npm run check   # pemeriksaan sintaks
+npm test        # tes progres, isolasi akun, dan PWA (jalankan build dahulu)
+npm run icons   # buat ulang ikon dari SVG Lumi
+```
+
+## Pasang di HP
+
+1. Buka alamat HTTPS aplikasi dari browser HP, lalu tunggu pemuatan pertama selesai.
+2. Android / Chrome: ketuk **Pasang aplikasi**, atau menu ⋮ → **Instal aplikasi / Tambahkan ke layar utama**.
+3. iPhone / Safari: **Bagikan → Tambah ke Layar Utama**, lalu aktifkan **Buka sebagai App Web** jika ditampilkan.
+
+Setelah pertama kali terbuka online, materi bisa dibuka lagi saat offline. Login, verifikasi email, pemulihan kata sandi, dan sinkronisasi membutuhkan internet. Menghapus data situs juga menghapus progres tamu dan perubahan akun yang belum tersinkron.
+
+## Backend Supabase
+
+Sesuai pilihan pemilik, Pijarumi memakai Auth dari proyek **Saku_Pintar** (`muclpkrlxcvfypibjjgz`) dengan tabel tersendiri `public.pijarumi_events`. Layanan akun berbagi dengan Saku_Pintar; tabel aplikasi lain tidak diubah.
+
+`config.js` hanya berisi URL dan **publishable key**, yang memang digunakan browser. Jangan pernah memasukkan secret/service-role key. Kebijakan SELECT dan INSERT membatasi baris ke `auth.uid() = user_id`; UPDATE/DELETE tidak diberikan. Event pembelajaran bersifat immutable. Ini aplikasi latihan pribadi, bukan penilaian resmi dengan verifikasi skor server.
+
+Skema yang sudah diterapkan tersedia di [`database/schema.sql`](database/schema.sql). Jangan menerapkannya ulang ke proyek yang sama tanpa memeriksa nama kebijakan yang sudah ada.
+
+### Pengaturan tautan email
+
+Di [Supabase Auth → URL Configuration](https://supabase.com/dashboard/project/muclpkrlxcvfypibjjgz/auth/url-configuration), **tambahkan** URL berikut ke daftar Redirect URLs. Pertahankan Site URL dan redirect milik Saku_Pintar:
+
+```text
+https://adityanurarif9-ai.github.io/pijarumi/
+http://127.0.0.1:5187/
+```
+
+Pengaturan ini diperlukan agar tautan verifikasi dan pemulihan kembali ke Pijarumi. Login dengan email/kata sandi akun yang sudah terverifikasi tidak memerlukan redirect. Untuk pengguna umum, atur SMTP sendiri; pengirim email bawaan Supabase punya batas pengiriman dan penerima.
+
+## Deployment
+
+GitHub Pages menggunakan workflow `.github/workflows/pages.yml`. Setiap push ke `main` menjalankan instalasi dependensi, pemeriksaan, tes, build, lalu deployment. Pull request hanya menjalankan verifikasi. Seluruh URL aset, manifest, dan service worker bersifat relatif agar bekerja di subpath `/pijarumi/`.
+
+Tidak ada token rahasia yang diperlukan di workflow ini. Perubahan kode Auth memerlukan `npm run build` agar `cloud.bundle.js` dan ekspor `dist/` diperbarui.
+
+## Batas dan verifikasi
+
+Tanggal harian mengikuti tanggal perangkat. Latihan ulang memberi XP lagi; latihan yang ditutup sebelum hasil akhir belum tersimpan. Font Google dimuat saat online dengan font sistem sebagai cadangan offline.
+
+Lihat [`VERIFICATION.md`](VERIFICATION.md) untuk hasil pemeriksaan dan pengujian perangkat nyata yang masih perlu dilakukan pemilik akun.
