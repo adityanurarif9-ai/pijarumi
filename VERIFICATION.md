@@ -22,9 +22,12 @@ The project security advisor reported no findings on `pijarumi_events`. It also 
 
 The refreshed desktop dashboard, account dialog, sign-up form, and real Supabase invalid-login response were checked. A known-invalid test login correctly showed an Indonesian error without authenticating. Earlier quiz grading and persistence were checked, and the new progress store is covered by automated tests.
 
+## Authentication redirect configuration
+
+On 2026-11-28, the production URL `https://adityanurarif9-ai.github.io/pijarumi/` and local URL `http://127.0.0.1:5187/` were added through the Supabase dashboard. The dashboard confirmed “Successfully added 2 URLs” and showed three allowed URLs in total. The existing Saku_Pintar Site URL and redirect URL were preserved.
+
 ## Remaining manual checks
 
-- Allow the production Pijarumi URL in Supabase Auth redirect URLs. This is required for confirmation and recovery links to return to Pijarumi.
 - Complete an actual email verification and successful login using your own account; credentials are entered by the account owner.
 - Install on a physical Android/iPhone and test airplane-mode reopening after the first online load. Installation prompts differ by browser.
 - Check SMTP before inviting general users: Supabase's built-in email provider can restrict recipients and sending rates. See [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp).
