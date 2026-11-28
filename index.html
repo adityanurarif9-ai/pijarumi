@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7758df">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="description" content="Belajar bahasa Inggris sedikit setiap hari bersama Pijarumi. Kuis seru, misi kecil, dan banyak momen aha!">
   <title>Pijarumi — Nyalakan rasa ingin tahumu</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="auth.css">
   <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true"><defs>
@@ -40,10 +47,12 @@
     <button class="profile" data-account aria-label="Buka akun"><span class="avatar">K</span><span><strong id="profile-name">Penjelajah baru</strong><small id="profile-status">Mode tamu · Masuk akun</small></span><span class="profile-star">✦</span></button>
   </aside>
   <main>
+    <div id="connection-status" class="connection-status" role="status" hidden>Kamu sedang offline. Tetap bisa belajar; progres akun akan disinkronkan saat online.</div>
     <header class="topbar"><div class="breadcrumb">Ruang belajar <span>/</span> <strong id="page-label">Bahasa Inggris</strong></div><div class="top-stats"><span class="language"><span>🇬🇧</span> English</span><span class="stat" title="Hari belajar berturut-turut">🔥 <b id="streak-count">0</b></span><span class="stat purple" title="Total XP">✦ <b id="xp-count">0</b> <small>XP</small></span><button class="header-account" data-account aria-label="Buka akun">☺</button></div></header>
     <div class="workspace">
       <section id="belajar" class="page active">
         <div class="page-heading"><div><div class="eyebrow">YOUR DAILY DOSE OF ENGLISH</div><h1>A little practice.<br><span>A brighter you.</span></h1><p>Bahasa Inggris, satu petualangan kecil setiap hari.</p></div><div class="heading-stamp"><span>✳</span><small>SMALL STEPS<br>BIG GLOW</small></div></div>
+        <section class="install-banner"><span class="install-mark">✳</span><div><strong>Satu tap, langsung belajar.</strong><p>Jadikan Pijarumi teman belajar di layar utama HP-mu.</p></div><button id="install-button" class="secondary">Pasang aplikasi</button></section>
         <div class="content-grid"><div class="learning-column">
           <section class="hero"><div class="hero-copy"><span class="pill">5 MENIT UNTUK DIRIMU</span><h2>Petualanganmu<br>dimulai dari hello.</h2><p>Kenalan dengan kata baru,<br>kumpulkan pijar, jadi makin bisa.</p><button class="primary" id="continue-button">Mulai belajar <span>✦</span></button><span class="hero-caption">Bersama Lumi, teman belajarmu.</span></div><div class="hero-art"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="hello-bubble">You got this! <span>✦</span></span><svg class="lumi-large" role="img" aria-label="Lumi si kunang-kunang ungu"><use href="#lumi"/></svg><span class="mascot-shadow"></span></div></section>
           <div class="quick-stats"><div><span class="quick-icon">◷</span><span><strong>5 menit</strong><small>Waktu untuk belajar</small></span></div><div><span class="quick-icon">▤</span><span><strong>25 ungkapan</strong><small>Untuk langkah pertamamu</small></span></div><div><span class="quick-icon">✦</span><span><strong>Level A1</strong><small>Mulai dari dasar</small></span></div></div>
@@ -62,5 +71,6 @@
   </main>
   <dialog id="lesson-dialog" aria-labelledby="lesson-title"><div class="lesson-shell"><div class="quiz-top"><button id="close-lesson" class="close-button" aria-label="Tutup pelajaran">×</button><div class="quiz-progress"><div id="quiz-progress-fill"></div></div><span id="question-counter"></span></div><div id="quiz-content"></div><div id="feedback" role="status" aria-live="polite"></div><div class="quiz-bottom"><span id="quiz-hint">Nggak perlu buru-buru. Kamu bisa!</span><button id="check-answer" class="primary">Periksa jawaban</button></div></div></dialog>
   <div id="toast" class="toast" role="status"></div>
+  <dialog id="install-dialog" class="small-dialog" aria-labelledby="install-title"><button class="dialog-close" data-close="install-dialog" aria-label="Tutup panduan instal">×</button><span class="dialog-symbol">✳</span><h2 id="install-title">Bawa pijarmu ke mana saja.</h2><p>Belajar dari layar utama, tanpa membuka tab baru.</p><div id="install-instructions"></div><button class="primary full-width" data-close="install-dialog">Mengerti</button></dialog>
 </body>
 </html>
