@@ -28,7 +28,7 @@ const lessons = [
     {word:'Apple',meaning:'Apel',options:['Jeruk','Pisang','Apel','Mangga']},
     {word:'Bread',meaning:'Roti',options:['Nasi','Telur','Roti','Keju']},
     {word:'I like rice',meaning:'Aku suka nasi',options:['Aku makan roti','Aku suka nasi','Aku minum air','Aku suka apel']},
-    {word:'Milk',meaning:'Susu',options:['Air','Kopi','Jus','Susu']}]} 
+    {word:'Milk',meaning:'Susu',options:['Air','Kopi','Jus','Susu']}]}
 ];
 const $ = selector => document.querySelector(selector);
 const todayKey = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
