@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7758df">
+  <meta name="description" content="Belajar bahasa Inggris sedikit setiap hari bersama Pijarumi. Kuis seru, misi kecil, dan banyak momen aha!">
+  <title>Pijarumi — Nyalakan rasa ingin tahumu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="lumi" viewBox="0 0 200 200">
+      <ellipse cx="63" cy="110" rx="28" ry="40" fill="#dfd7ff" transform="rotate(-30 63 110)"/>
+      <ellipse cx="137" cy="110" rx="28" ry="40" fill="#eee9ff" transform="rotate(30 137 110)"/>
+      <path d="M84 57 Q65 30 57 42M116 57 Q135 30 143 42" stroke="#48327d" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="57" cy="40" r="6" fill="#b9e568"/><circle cx="143" cy="40" r="6" fill="#b9e568"/>
+      <ellipse cx="100" cy="133" rx="35" ry="43" fill="#d5f48e"/>
+      <path d="M69 133Q100 148 131 133M75 155Q100 167 125 155" stroke="#b1da63" stroke-width="5" fill="none"/>
+      <rect x="59" y="52" width="82" height="76" rx="36" fill="#7956d8"/>
+      <ellipse cx="83" cy="88" rx="6" ry="9" fill="#fff"/><ellipse cx="117" cy="88" rx="6" ry="9" fill="#fff"/>
+      <circle cx="85" cy="90" r="3" fill="#35245a"/><circle cx="115" cy="90" r="3" fill="#35245a"/>
+      <path d="M91 105Q100 114 109 105" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="73" cy="103" rx="7" ry="4" fill="#b08cf0"/><ellipse cx="127" cy="103" rx="7" ry="4" fill="#b08cf0"/>
+      <path d="M72 130L57 140M128 130L144 119" stroke="#574097" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </defs></svg>
+  <aside class="sidebar">
+    <a href="#belajar" class="brand" aria-label="Pijarumi beranda"><span class="brand-spark">✳</span> pijarumi<span class="brand-dot">.</span></a>
+    <div class="sidebar-caption">RUANG BELAJARMU</div>
+    <nav aria-label="Menu utama">
+      <button class="nav-item active" data-page="belajar"><span class="nav-icon">▦</span> Belajar <span class="nav-dot"></span></button>
+      <button class="nav-item" data-page="kosakata"><span class="nav-icon">▤</span> Koleksi kata</button>
+      <button class="nav-item" data-page="pencapaian"><span class="nav-icon">☆</span> Pencapaian</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-mascot"><svg><use href="#lumi"/></svg></div><strong>Pelan-pelan, jadi bisa.</strong><p>Satu langkah kecilmu<br>berarti hari ini.</p><span class="tiny-stars">✧ &nbsp; ✦ &nbsp; ✧</span></div>
+    <div class="profile"><span class="avatar">K</span><div><strong>Penjelajah baru</strong><small>English • Pemula</small></div><span class="profile-star">✦</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Ruang belajar <span>/</span> <strong id="page-label">Bahasa Inggris</strong></div><div class="top-stats"><span class="language"><span>🇬🇧</span> English</span><span class="stat" title="Hari belajar berturut-turut">🔥 <b id="streak-count">0</b></span><span class="stat purple" title="Total XP">✦ <b id="xp-count">0</b> <small>XP</small></span></div></header>
+    <div class="workspace">
+      <section id="belajar" class="page active">
+        <div class="page-heading"><div><div class="eyebrow">A LITTLE EVERY DAY</div><h1>Langkah kecil, <span>pijar besar.</span></h1><p>Bahasa Inggris jadi lebih dekat. Yuk, mulai petualanganmu!</p></div><span class="heading-doodle">✧</span></div>
+        <div class="content-grid"><div class="learning-column">
+          <section class="hero"><div class="hero-copy"><span class="pill">TEMAN BELAJAR BARUMU</span><h2>Hi, aku Lumi!<br>Siap bersinar hari ini?</h2><p>Cukup 5 menit untuk menemukan<br>hal baru. Aku temani, ya!</p><button class="primary" id="continue-button">Mulai belajar <span>✦</span></button></div><div class="hero-art"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="hello-bubble">Hello, you! <span>👋</span></span><svg class="lumi-large" role="img" aria-label="Lumi si kunang-kunang ungu"><use href="#lumi"/></svg><span class="mascot-shadow"></span></div></section>
+          <div class="journey-heading"><div><h2>Petualangan belajarmu</h2><p>Setiap titik, satu hal baru untukmu.</p></div><span class="level-tag">LEVEL A1</span></div>
+          <section class="unit"><div class="unit-header"><span class="unit-icon">☀</span><div><span class="eyebrow">UNIT 01</span><h3>Langkah pertama</h3><p>Sapaan, kata sederhana, dan awal yang seru.</p></div><span id="unit-progress" class="unit-progress">0 / 5</span></div><div id="lesson-path" class="lesson-path"></div><div class="unit-footer"><span>✧</span> Semua yang hebat dimulai dari “hello”.</div></section>
+        </div><aside class="right-column">
+          <section class="daily-card"><div class="card-title"><h2>Target harian</h2><span>◎</span></div><div class="goal-circle" id="goal-circle"><div><strong id="daily-xp">0<span>/ 30</span></strong><small>XP hari ini</small></div></div><h3 id="goal-message">Sedikit, tapi konsisten.</h3><p>Selesaikan pelajaran dan<br>nyalakan pijarmu hari ini.</p><div class="week" id="week"></div></section>
+          <section class="word-card"><div class="eyebrow">SATU KATA HARI INI <span>✧</span></div><div class="word-title"><h2>glow</h2><button id="speak-glow" class="sound-button" aria-label="Dengarkan pengucapan glow">♫</button></div><span class="pronunciation">/ɡləʊ/ <span>verb</span></span><p>bersinar; memancarkan cahaya</p><blockquote>“Let your curiosity glow.”</blockquote><small>Biarkan rasa ingin tahumu bersinar.</small></section>
+          <div class="gentle-note"><span>♡</span><p>Nggak harus langsung jago.<br><strong>Yang penting, terus mencoba.</strong></p></div>
+        </aside></div>
+        <footer>Dibuat untuk rasa ingin tahu. <span>✳</span> Pijarumi</footer>
+      </section>
+      <section id="kosakata" class="page"><div class="eyebrow">YOUR LITTLE WORD COLLECTION</div><h1>Koleksi <span>kata.</span></h1><p class="page-subtitle">Kata yang kamu temui akan terkumpul di sini. Klik untuk mendengarkan.</p><div id="word-list" class="word-list"></div></section>
+      <section id="pencapaian" class="page"><div class="eyebrow">EVERY STEP COUNTS</div><h1>Pijar <span>pencapaianmu.</span></h1><p class="page-subtitle">Rayakan setiap langkah kecil dalam perjalananmu.</p><div id="badge-list" class="badge-list"></div><div class="progress-summary" id="progress-summary"></div></section>
+    </div>
+  </main>
+  <dialog id="lesson-dialog" aria-labelledby="lesson-title"><div class="lesson-shell"><div class="quiz-top"><button id="close-lesson" class="close-button" aria-label="Tutup pelajaran">×</button><div class="quiz-progress"><div id="quiz-progress-fill"></div></div><span id="question-counter"></span></div><div id="quiz-content"></div><div id="feedback" role="status" aria-live="polite"></div><div class="quiz-bottom"><span id="quiz-hint">Nggak perlu buru-buru. Kamu bisa!</span><button id="check-answer" class="primary">Periksa jawaban</button></div></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
