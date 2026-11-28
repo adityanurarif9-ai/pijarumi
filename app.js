@@ -32,15 +32,12 @@ const lessons = [
 ];
 const $ = selector => document.querySelector(selector);
 const todayKey = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
-const storageKey='pijarumi-progress-v1';
-let saved;try{saved=JSON.parse(localStorage.getItem(storageKey));}catch{}
-let state={completed:[],xp:0,days:{}};
-if(saved&&Array.isArray(saved.completed)&&Number.isFinite(saved.xp)&&saved.days&&typeof saved.days==='object'&&!Array.isArray(saved.days)){
-  state={completed:[...new Set(saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length))],xp:Math.max(0,saved.xp),days:saved.days};
-}
+let progressAccount='guest';
+let ledger=PijarumiProgress.load(progressAccount);
+let state=PijarumiProgress.summary(ledger);
 let quiz=null, toastTimer;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{toast('Progres belum bisa disimpan. Izinkan penyimpanan browser, ya.');}}
+function persist(){try{PijarumiProgress.save(progressAccount,ledger);}catch{toast('Progres belum bisa disimpan. Izinkan penyimpanan browser, ya.');}window.dispatchEvent(new CustomEvent('pijarumi:progress'));}
 function streak(){let count=0;const d=new Date();if(!state.days[todayKey()])d.setDate(d.getDate()-1);for(let i=0;i<36600;i++){const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(!state.days[key])break;count++;d.setDate(d.getDate()-1);}return count;}
 function isUnlocked(i){return i===0||state.completed.includes(i-1);}
 function render(){
@@ -69,8 +66,25 @@ function startLesson(index){if(!isUnlocked(index))return;quiz={index,question:0,
 function renderQuestion(){const lesson=lessons[quiz.index],q=lesson.questions[quiz.question];quiz.selected=null;quiz.checked=false;$('#question-counter').textContent=`${quiz.question+1} / ${lesson.questions.length}`;$('#quiz-progress-fill').style.width=`${quiz.question/lesson.questions.length*100}%`;$('#feedback').textContent='';$('#feedback').className='';$('#quiz-hint').textContent='Nggak perlu buru-buru. Kamu bisa!';$('#check-answer').textContent='Periksa jawaban';$('#check-answer').disabled=true;$('#quiz-content').innerHTML=`<div class="quiz-eyebrow" id="lesson-title">${lesson.title}</div><h2>Apa arti ungkapan ini?</h2><div class="prompt-word"><strong>${q.word}</strong><button class="sound-button" id="speak-question" aria-label="Dengarkan ${q.word}">♫</button></div><div class="answer-options">${q.options.map((o,i)=>`<button class="answer-option" data-answer="${i}" aria-pressed="false"><span>${i+1}</span>${o}</button>`).join('')}</div>`;$('#speak-question').addEventListener('click',()=>speak(q.word));$('#quiz-content').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>selectAnswer(Number(btn.dataset.answer))));}
 function selectAnswer(index){if(!quiz||quiz.checked||quiz.finished)return;quiz.selected=index;document.querySelectorAll('[data-answer]').forEach(btn=>{const selected=Number(btn.dataset.answer)===index;btn.classList.toggle('selected',selected);btn.setAttribute('aria-pressed',String(selected));});$('#check-answer').disabled=false;}
 $('#check-answer').addEventListener('click',()=>{if(!quiz)return;if(quiz.finished){$('#lesson-dialog').close();return;}if(quiz.checked){quiz.question++;if(quiz.question===lessons[quiz.index].questions.length)finishLesson();else renderQuestion();return;}if(quiz.selected===null)return;const q=lessons[quiz.index].questions[quiz.question];const correct=q.options[quiz.selected]===q.meaning;quiz.checked=true;if(correct)quiz.correct++;document.querySelectorAll('[data-answer]').forEach(btn=>{btn.disabled=true;const index=Number(btn.dataset.answer);if(q.options[index]===q.meaning)btn.classList.add('correct');else if(index===quiz.selected)btn.classList.add('wrong');});$('#feedback').className=correct?'feedback-good':'feedback-wrong';$('#feedback').textContent=correct?'✓ Betul! Satu pijar baru untukmu.':`Belum tepat. “${q.word}” artinya “${q.meaning}”. Coba ingat untuk latihan berikutnya, ya.`;$('#quiz-hint').textContent=correct?'Keep going!':'Salah juga bagian dari belajar.';$('#check-answer').textContent=quiz.question===lessons[quiz.index].questions.length-1?'Lihat hasil':'Lanjut';$('#quiz-progress-fill').style.width=`${(quiz.question+1)/lessons[quiz.index].questions.length*100}%`;});
-function finishLesson(){if(quiz.finished)return;quiz.finished=true;const passed=quiz.correct>=3;const xp=quiz.correct*5+(passed?5:0);state.xp+=xp;state.days[todayKey()]=(Number(state.days[todayKey()])||0)+xp;if(passed&&!state.completed.includes(quiz.index))state.completed.push(quiz.index);persist();render();$('#quiz-content').innerHTML=`<div class="result"><svg aria-hidden="true"><use href="#lumi"/></svg><h2 id="lesson-title">${passed?'Pijarmu makin terang!':'Terus mencoba, terus tumbuh.'}</h2><p>${passed?'Satu langkah kecil. Satu hal baru yang kamu bisa.':'Jawab minimal 3 soal dengan benar untuk membuka pelajaran berikutnya.'}</p><div class="result-stats"><div><strong>+${xp}</strong>XP terkumpul</div><div><strong>${quiz.correct} / 5</strong>Jawaban benar</div></div></div>`;$('#feedback').textContent='';$('#quiz-hint').textContent=passed?'Sampai jumpa di petualangan berikutnya.':'Kamu bisa mengulangi pelajaran kapan saja.';$('#check-answer').textContent='Kembali belajar';$('#check-answer').disabled=false;$('#question-counter').textContent='Selesai';}
+function finishLesson(){if(quiz.finished)return;quiz.finished=true;const passed=quiz.correct>=3;const xp=quiz.correct*5+(passed?5:0);ledger=PijarumiProgress.record(ledger,{lesson:quiz.index,score:quiz.correct,day:todayKey()});state=PijarumiProgress.summary(ledger);persist();render();$('#quiz-content').innerHTML=`<div class="result"><svg aria-hidden="true"><use href="#lumi"/></svg><h2 id="lesson-title">${passed?'Pijarmu makin terang!':'Terus mencoba, terus tumbuh.'}</h2><p>${passed?'Satu langkah kecil. Satu hal baru yang kamu bisa.':'Jawab minimal 3 soal dengan benar untuk membuka pelajaran berikutnya.'}</p><div class="result-stats"><div><strong>+${xp}</strong>XP terkumpul</div><div><strong>${quiz.correct} / 5</strong>Jawaban benar</div></div></div>`;$('#feedback').textContent='';$('#quiz-hint').textContent=passed?'Sampai jumpa di petualangan berikutnya.':'Kamu bisa mengulangi pelajaran kapan saja.';$('#check-answer').textContent='Kembali belajar';$('#check-answer').disabled=false;$('#question-counter').textContent='Selesai';}
 $('#close-lesson').addEventListener('click',()=>$('#lesson-dialog').close());
 $('#lesson-dialog').addEventListener('close',()=>{quiz=null;if('speechSynthesis' in window)window.speechSynthesis.cancel();});
 document.addEventListener('keydown',event=>{if(!quiz||quiz.finished||event.altKey||event.ctrlKey||event.metaKey)return;if(/^[1-4]$/.test(event.key)){event.preventDefault();selectAnswer(Number(event.key)-1);}});
 render();showPage(location.hash.slice(1));
+window.pijarumi={
+  getAccount:()=>progressAccount,
+  getLedger:()=>PijarumiProgress.merge(ledger),
+  switchAccount(account,importGuest=false){
+    if(quiz)$('#lesson-dialog').close();
+    const next=PijarumiProgress.load(account);
+    ledger=importGuest?PijarumiProgress.merge(next,PijarumiProgress.load('guest')):next;
+    progressAccount=account;state=PijarumiProgress.summary(ledger);persist();render();
+  },
+  mergeCloud(account,cloudLedger){
+    if(account!==progressAccount)return;
+    ledger=PijarumiProgress.merge(ledger,cloudLedger);state=PijarumiProgress.summary(ledger);
+    try{PijarumiProgress.save(account,ledger);}catch{toast('Penyimpanan perangkat penuh. Progres akun tetap tersedia online.');}
+    render();
+  },
+  notify:toast
+};
