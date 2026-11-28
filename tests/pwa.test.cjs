@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..');
 function worker(){
   const listeners={},cached=[];let network=true;
   const cache={addAll:async files=>cached.push(...files),put:async()=>{}};
-  const context={URL,Promise,fetch:async()=>{if(!network)throw new Error('offline');return {ok:true,clone:()=>({})};},caches:{open:async()=>cache,keys:async()=>[],match:async file=>file==='./index.html'?'offline-shell':'cached-asset',delete:async()=>true},self:{location:{origin:'https://example.com'},registration:{scope:'https://example.com/pijarumi/'},clients:{claim:async()=>{}},addEventListener:(name,listener)=>{listeners[name]=listener;}}};
+  const context={URL,Promise,fetch:async()=>{if(!network)throw new Error('offline');return {ok:true,clone:()=>({})};},caches:{open:async()=>cache,keys:async()=>[],match:async file=>file==='./index.html'?'offline-shell':'cached-asset',delete:async()=>true},self:{location:{origin:'https://example.com'},registration:{scope:'https://example.com/pijarumi/'},skipWaiting:async()=>{},clients:{claim:async()=>{}},addEventListener:(name,listener)=>{listeners[name]=listener;}}};
   vm.runInNewContext(fs.readFileSync(path.join(root,'sw.js'),'utf8'),context);
   return {listeners,cached,offline:()=>{network=false;}};
 }

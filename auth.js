@@ -10,6 +10,15 @@
     client=window.PijarumiSupabase.createClient(config.supabaseUrl,config.supabasePublishableKey);
   }
   const escape=text=>String(text).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function updateAccess(){
+    const gated=!user||mode==='recovery';
+    const wasGated=document.body.classList.contains('auth-gated');
+    document.body.classList.toggle('auth-gated',gated);
+    document.querySelector('.sidebar').inert=gated;
+    document.querySelector('main').inert=gated;
+    if(gated){if(!dialog.open)dialog.showModal();}
+    else if(wasGated&&dialog.open)dialog.close();
+  }
   function message(text,error=false){const el=document.querySelector('#auth-message');if(el){el.textContent=text;el.classList.toggle('error',error);}}
   function updateProfile(){
     document.querySelector('#profile-name').textContent=user?'Teman belajar Lumi':'Penjelajah baru';
@@ -25,10 +34,10 @@
       document.querySelector('#logout-button').addEventListener('click',logout);return;
     }
     const signup=mode==='signup',reset=mode==='reset',recovery=mode==='recovery';
-    content.innerHTML=`<span class="dialog-symbol">✳</span><div class="eyebrow">YOUR OWN LITTLE GLOW</div><h2 id="auth-title">${signup?'Awal baru yang cerah.':reset?'Lupa kata sandi?':recovery?'Buat kata sandi baru.':'Welcome back, you.'}</h2><p>${signup?'Buat akun dan bawa petualanganmu ke mana saja.':reset?'Kami kirim tautan untuk membuat kata sandi baru.':recovery?'Pilih kata sandi baru untuk akunmu.':'Masuk untuk menyimpan progres dan lanjut belajar di perangkat lain.'}</p><form id="auth-form">${recovery?'':`<label class="field" for="auth-email">Email</label><input id="auth-email" type="email" name="email" placeholder="kamu@email.com" autocomplete="email" required maxlength="254">`}${reset?'':`<label class="field" for="auth-password">${recovery?'Kata sandi baru':'Kata sandi'}</label><div class="password-field"><input id="auth-password" type="password" name="password" placeholder="${signup||recovery?'Minimal 8 karakter':'Kata sandimu'}" autocomplete="${signup||recovery?'new-password':'current-password'}" minlength="${signup||recovery?'8':'1'}" required maxlength="128"><button type="button" id="toggle-password" aria-label="Tampilkan kata sandi">Lihat</button></div>`}${!reset&&!recovery?'<label class="checkbox-label"><input type="checkbox" id="import-guest">Bawa progres tamu di perangkat ini ke akun saya.</label>':''}<div id="auth-message" class="auth-message" role="status" aria-live="polite"></div><button class="primary full-width" type="submit" id="auth-submit">${signup?'Buat akun':reset?'Kirim tautan pemulihan':recovery?'Simpan kata sandi':'Masuk'}</button></form><p class="auth-note">${signup?'Sudah punya akun? <button class="text-button" id="switch-auth">Masuk</button>':reset||recovery?'<button class="text-button" id="switch-auth">Kembali masuk</button>':'Belum punya akun? <button class="text-button" id="switch-auth">Daftar gratis</button>'}</p>${!signup&&!reset&&!recovery?'<button class="text-button forgot-password" id="forgot-password">Lupa kata sandi?</button>':''}<p class="auth-privacy">Email hanya untuk akun dan pemulihan akses. Kamu tetap bisa belajar sebagai tamu.</p>`;
-    if(!client){message('Login belum diaktifkan. Kamu tetap bisa mencoba semua pelajaran sebagai tamu.');document.querySelector('#auth-submit').disabled=true;}
+    content.innerHTML=`<span class="dialog-symbol">✳</span><div class="eyebrow">YOUR OWN LITTLE GLOW</div><h2 id="auth-title">${signup?'Awal baru yang cerah.':reset?'Lupa kata sandi?':recovery?'Buat kata sandi baru.':'Welcome back, you.'}</h2><p>${signup?'Buat akun dan bawa petualanganmu ke mana saja.':reset?'Kami kirim tautan untuk membuat kata sandi baru.':recovery?'Pilih kata sandi baru untuk akunmu.':'Masuk untuk menyimpan progres dan lanjut belajar di perangkat lain.'}</p><form id="auth-form">${recovery?'':`<label class="field" for="auth-email">Email</label><input id="auth-email" type="email" name="email" placeholder="kamu@email.com" autocomplete="email" required maxlength="254">`}${reset?'':`<label class="field" for="auth-password">${recovery?'Kata sandi baru':'Kata sandi'}</label><div class="password-field"><input id="auth-password" type="password" name="password" placeholder="${signup||recovery?'Minimal 8 karakter':'Kata sandimu'}" autocomplete="${signup||recovery?'new-password':'current-password'}" minlength="${signup||recovery?'8':'1'}" required maxlength="128"><button type="button" id="toggle-password" aria-label="Tampilkan kata sandi">Lihat</button></div>`}${!reset&&!recovery?'<label class="checkbox-label"><input type="checkbox" id="import-guest">Bawa progres tamu di perangkat ini ke akun saya.</label>':''}<div id="auth-message" class="auth-message" role="status" aria-live="polite"></div><button class="primary full-width" type="submit" id="auth-submit">${signup?'Buat akun':reset?'Kirim tautan pemulihan':recovery?'Simpan kata sandi':'Masuk'}</button></form><p class="auth-note">${signup?'Sudah punya akun? <button class="text-button" id="switch-auth">Masuk</button>':reset||recovery?'<button class="text-button" id="switch-auth">Kembali masuk</button>':'Belum punya akun? <button class="text-button" id="switch-auth">Daftar gratis</button>'}</p>${!signup&&!reset&&!recovery?'<button class="text-button forgot-password" id="forgot-password">Lupa kata sandi?</button>':''}<p class="auth-privacy">Masuk untuk menyimpan progres dan melanjutkan belajar di semua perangkatmu.</p>`;
+    if(!client){message('Layanan login belum tersedia. Periksa koneksi, lalu muat ulang halaman.');document.querySelector('#auth-submit').disabled=true;}
     document.querySelector('#auth-form').addEventListener('submit',submit);
-    document.querySelector('#switch-auth').addEventListener('click',()=>{if(busy)return;mode=signup||reset||recovery?'login':'signup';renderAuth();});
+    document.querySelector('#switch-auth').addEventListener('click',()=>{if(busy)return;mode=signup||reset||recovery?'login':'signup';updateAccess();renderAuth();});
     document.querySelector('#forgot-password')?.addEventListener('click',()=>{if(busy)return;mode='reset';renderAuth();});
     document.querySelector('#toggle-password')?.addEventListener('click',()=>{
       const input=document.querySelector('#auth-password'),button=document.querySelector('#toggle-password');
@@ -57,7 +66,7 @@
         message('Jika emailmu terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam.');
       }else if(mode==='recovery'){
         const {error}=await client.auth.updateUser({password});if(error)throw error;
-        mode='login';renderAuth();window.pijarumi.notify('Kata sandi berhasil diperbarui.');
+        mode='login';updateAccess();renderAuth();window.pijarumi.notify('Kata sandi berhasil diperbarui.');
       }else{
         const result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await client.auth.signInWithPassword({email,password});
         if(result.error)throw result.error;
@@ -71,7 +80,7 @@
     const nextId=next?.id||'guest';const changed=nextId!==window.pijarumi.getAccount();
     user=next||null;
     if(changed){accountGeneration++;window.pijarumi.switchAccount(nextId,carry);}
-    updateProfile();if(user)await sync();
+    updateProfile();updateAccess();if(!user)renderAuth();if(user)await sync();
   }
   async function logout(){
     if(busy)return;
@@ -115,6 +124,7 @@
     }
   }
   document.querySelectorAll('[data-account]').forEach(button=>button.addEventListener('click',()=>{mode='login';renderAuth();dialog.showModal();}));
+  dialog.addEventListener('cancel',event=>{if(document.body.classList.contains('auth-gated'))event.preventDefault();});
   // Password fields leave the DOM immediately when the dialog is dismissed.
   dialog.addEventListener('close',()=>{content.querySelectorAll('input').forEach(input=>{input.value='';});});
   window.addEventListener('pijarumi:progress',()=>{if(user)sync();});
@@ -125,7 +135,7 @@
       // Run outside the auth callback to avoid a session-lock deadlock.
       setTimeout(async()=>{
         if(event==='PASSWORD_RECOVERY'){
-          await setUser(session?.user||null);mode='recovery';renderAuth();if(!dialog.open)dialog.showModal();
+          mode='recovery';await setUser(session?.user||null);renderAuth();if(!dialog.open)dialog.showModal();
         }else if(['SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED','INITIAL_SESSION'].includes(event)){
           await setUser(session?.user||null,importGuest);importGuest=false;
           if(dialog.open&&event==='SIGNED_OUT')renderAuth();
@@ -133,5 +143,5 @@
       },0);
     });
   }
-  updateProfile();
+  renderAuth();updateProfile();updateAccess();
 })();

@@ -6,11 +6,11 @@
 
 ## Fitur
 
-- Tampilan desktop dan navigasi HP, dengan mode tamu yang bisa langsung dipakai.
+- Halaman login muncul pertama sebelum ruang belajar. Sesi aktif langsung membuka ruang belajar; keluar akun kembali ke login.
 - 5 pelajaran / 25 soal: sapaan, perkenalan, warna, angka, makanan dan minuman.
 - Minimal 3 jawaban benar membuka pelajaran berikutnya. XP, target 30 XP harian, streak, koleksi kata, dan lencana.
 - Login, daftar, dan pemulihan kata sandi melalui Supabase Auth. Kata sandi dikirim langsung ke Supabase dan tidak disimpan oleh kode aplikasi.
-- Progres tamu dan masing-masing akun dipisahkan. Penggabungan progres tamu ke akun bersifat pilihan.
+- Progres masing-masing akun dipisahkan. Progres tamu dari versi terdahulu tetap bisa dibawa ke akun lewat pilihan saat login.
 - Hasil latihan offline disimpan sebagai event dengan UUID; sinkronisasi menggabungkan event tanpa menghitung ulang event yang sama.
 - PWA dengan manifest, ikon, mode standalone, dan cache materi offline. Pengucapan mengikuti ketersediaan suara perangkat.
 

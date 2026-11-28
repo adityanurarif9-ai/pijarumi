@@ -21,7 +21,8 @@
   <script src="cloud.bundle.js" defer></script>
   <script src="auth.js" defer></script>
 </head>
-<body>
+<body class="auth-gated">
+  <script>if('serviceWorker' in navigator){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload();}});}</script>
   <svg class="svg-defs" aria-hidden="true"><defs>
     <symbol id="lumi" viewBox="0 0 200 200">
       <ellipse cx="63" cy="110" rx="28" ry="40" fill="#dfd7ff" transform="rotate(-30 63 110)"/>
@@ -76,6 +77,6 @@
   <dialog id="lesson-dialog" aria-labelledby="lesson-title"><div class="lesson-shell"><div class="quiz-top"><button id="close-lesson" class="close-button" aria-label="Tutup pelajaran">×</button><div class="quiz-progress"><div id="quiz-progress-fill"></div></div><span id="question-counter"></span></div><div id="quiz-content"></div><div id="feedback" role="status" aria-live="polite"></div><div class="quiz-bottom"><span id="quiz-hint">Nggak perlu buru-buru. Kamu bisa!</span><button id="check-answer" class="primary">Periksa jawaban</button></div></div></dialog>
   <div id="toast" class="toast" role="status"></div>
   <dialog id="install-dialog" class="small-dialog" aria-labelledby="install-title"><button class="dialog-close" data-close="install-dialog" aria-label="Tutup panduan instal">×</button><span class="dialog-symbol">✳</span><h2 id="install-title">Bawa pijarmu ke mana saja.</h2><p>Belajar dari layar utama, tanpa membuka tab baru.</p><div id="install-instructions"></div><button class="primary full-width" data-close="install-dialog">Mengerti</button></dialog>
-  <dialog id="auth-dialog" class="small-dialog" aria-labelledby="auth-title"><button class="dialog-close" data-close="auth-dialog" aria-label="Tutup akun">×</button><div id="auth-content"></div></dialog>
+  <dialog id="auth-dialog" class="small-dialog" aria-labelledby="auth-title"><button class="dialog-close" data-close="auth-dialog" aria-label="Tutup akun">×</button><section class="auth-intro" aria-label="Selamat datang di Pijarumi"><a class="brand" href="./"><span class="brand-spark">✳</span> pijarumi<span class="brand-dot">.</span></a><div class="auth-intro-copy"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>A little practice.<br><span>A brighter you.</span></h1><p>Satu akun, banyak petualangan kecil.<br>Bahasa Inggris jadi lebih dekat bersama Lumi.</p><svg role="img" aria-label="Lumi, teman belajar bahasa Inggrismu"><use href="#lumi"/></svg><span class="auth-intro-caption">SMALL STEPS. BIG GLOW. ✦</span></div><small>5 menit sehari untuk dirimu.</small></section><div id="auth-content"><p role="status">Menyiapkan ruang belajarmu…</p></div></dialog>
 </body>
 </html>

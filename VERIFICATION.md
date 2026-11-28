@@ -1,6 +1,6 @@
 # Verification
 
-The user flow is: open the responsive PWA → learn as guest or sign in via Supabase Auth → complete a quiz → save an immutable event locally → synchronize only the current account's events through RLS → continue on another device.
+The user flow is: open the responsive PWA → sign in via Supabase Auth (or restore an existing session) → complete a quiz → save an immutable event locally → synchronize only the current account's events through RLS → continue on another device.
 
 ## Automated checks
 
@@ -9,6 +9,7 @@ Run `npm ci`, `npm run build`, `npm run check`, and `npm test`.
 - Progress tests cover offline merges, idempotent synchronization, pass/fail XP, legacy migration, account isolation, and malformed storage.
 - PWA tests cover relative URLs for GitHub Pages, real 192/512 PNG sizes, complete precache assets, excluding auth/database traffic from caching, and offline navigation fallback.
 - Syntax checks cover the application, authentication, progress store, PWA controller, service worker, and local server.
+- Entry-flow tests cover login-first rendering, preventing dismissal before login, restoring a signed-in session, returning to login on sign-out, and opening password recovery before the dashboard.
 
 ## Backend checks performed
 
