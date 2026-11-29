@@ -29,6 +29,8 @@ The 2026-11-29 visual refresh adds a local SVG Lumi garden, a dark welcome panel
 
 During the subsequent installation update, browser access recovered. Desktop and 390×844 mobile login screenshots were checked, including the Lumi garden and the install button above the login form. The install-help dialog opened successfully while the login dialog remained active, showing Android and iPhone instructions. The expanded suite has 17 passing tests. Native installation on a physical phone and the visual animation after a real sign-in remain manual checks; welcome-dialog state transitions are covered by tests.
 
+The firefly-logo/mobile simplification was checked at 390×844. The new brand mark, install control, Indonesian login heading, fields, sign-up link, and recovery link were visible; the document scroll width matched its 390px client width. The install-help dialog still opened before login. App icons were regenerated from the same firefly mark, and all 17 tests passed.
+
 ## Authentication redirect configuration
 
 On 2026-11-28, the production URL `https://adityanurarif9-ai.github.io/pijarumi/` and local URL `http://127.0.0.1:5187/` were added through the Supabase dashboard. The dashboard confirmed “Successfully added 2 URLs” and showed three allowed URLs in total. The existing Saku_Pintar Site URL and redirect URL were preserved.

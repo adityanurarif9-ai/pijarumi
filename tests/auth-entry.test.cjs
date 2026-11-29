@@ -24,7 +24,7 @@ function app(options={}){
 }
 test('logged-out visitors see login first and cannot dismiss it with Escape',()=>{
   const a=app();assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);
-  assert.match(a.element('#auth-content').innerHTML,/Welcome back, you/);
+  assert.match(a.element('#auth-content').innerHTML,/Masuk ke Pijarumi/);
   let prevented=false;a.element('#auth-dialog').events.cancel({preventDefault:()=>{prevented=true;}});assert.equal(prevented,true);
 });
 test('welcome appears on verified sign-in, can be skipped, and does not replay on refresh',async()=>{
@@ -38,7 +38,7 @@ test('a restored session opens learning; signing out returns to login',async()=>
   const a=app();await a.emit('INITIAL_SESSION',{user:{id:'learner',email:'learner@example.com',email_confirmed_at:'2026-11-28T00:00:00Z'}});
   assert.equal(a.gated(),false);assert.equal(a.element('#auth-dialog').open,false);
   await a.emit('SIGNED_OUT',null);assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);
-  assert.match(a.element('#auth-content').innerHTML,/Welcome back, you/);
+  assert.match(a.element('#auth-content').innerHTML,/Masuk ke Pijarumi/);
 });
 test('password recovery shows the password form instead of the learning dashboard',async()=>{
   const a=app();await a.emit('PASSWORD_RECOVERY',{user:{id:'learner',email:'learner@example.com',email_confirmed_at:'2026-11-28T00:00:00Z'}});

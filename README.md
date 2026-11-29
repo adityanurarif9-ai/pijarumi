@@ -8,6 +8,7 @@
 
 - Halaman login muncul pertama sebelum ruang belajar. Sesi aktif langsung membuka ruang belajar; keluar akun kembali ke login.
 - Tampilan taman Lumi pada halaman sambutan, formulir yang lebih lega, kartu progres/pelajaran yang lebih jelas, dan navigasi sentuh untuk HP. Ilustrasi memakai SVG lokal agar tetap ringan dan tersedia offline.
+- Identitas Pijarumi memakai simbol kunang-kunang sederhana pada logo dan ikon aplikasi. Halaman login HP diringkas: logo, tombol pasang, lalu formulir berbahasa Indonesia.
 - 5 pelajaran / 25 soal: sapaan, perkenalan, warna, angka, makanan dan minuman.
 - Minimal 3 jawaban benar membuka pelajaran berikutnya. XP, target 30 XP harian, streak, koleksi kata, dan lencana.
 - Login, daftar, dan pemulihan kata sandi melalui Supabase Auth. Kata sandi dikirim langsung ke Supabase dan tidak disimpan oleh kode aplikasi.

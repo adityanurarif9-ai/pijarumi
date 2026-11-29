@@ -352,3 +352,79 @@ button:focus-visible, a:focus-visible { outline: 3px solid #a284df; outline-offs
 .login-install strong { font-size: .8125rem; line-height: 1.5; }
 .login-install small { font-size: .6875rem; line-height: 1.5; }
 @media(max-width:650px) { .auth-gated .login-install { grid-template-columns: minmax(0,1fr) auto; margin: 23px 26px 0; } .login-install-icon { display: none; } .login-install .secondary { grid-column: 2; } .login-install small { display: none; } .auth-gated #auth-content { padding-top: 25px; } }
+/* Firefly identity and a more focused mobile screen. */
+.brand { gap: 8px; letter-spacing: -1.15px; }
+.brand-mark { display: inline-block; width: 38px; height: 38px; flex: 0 0 auto; vertical-align: middle; }
+.auth-intro .brand-mark { width: 39px; height: 39px; margin: 0; filter: none; }
+.dialog-symbol .brand-mark { width: 37px; height: 37px; }
+.install-mark .brand-mark, .login-install-icon .brand-mark { width: 32px; height: 32px; }
+.mobile-brand { display: none; }
+.heading-stamp, .tiny-stars, .profile-star, .auth-panel-tag, .auth-intro-copy>.eyebrow { display: none; }
+.auth-gated #auth-content>.dialog-symbol { background: transparent; margin-bottom: 18px; }
+.auth-gated #auth-content>.eyebrow { display: none; }
+.auth-gated #auth-content h2 { font-size: 30px; }
+.auth-gated .auth-note { color: #786382; }
+.auth-gated .auth-privacy { color: #8f7b9a!important; }
+.hero-art>.spark, .hero-art>.orbit, .auth-intro:before { display: none; }
+@media(max-width:650px) {
+  .auth-gated #auth-dialog, .auth-gated #auth-dialog:not([open]) { background: #fff; }
+  .auth-gated .auth-intro { background: #fff; border-radius: 0; border: 0; padding: 23px 24px 0; }
+  .auth-intro .brand { color: #47305f; font-size: 27px; gap: 7px; }
+  .auth-intro .brand-mark { width: 36px; height: 36px; }
+  .auth-intro-copy { display: none; }
+  .auth-form-column { max-width: 460px; }
+  .auth-gated .login-install { margin: 20px 24px 0; padding: 12px; border-radius: 12px; background: #f7f3fc; border-color: #e8deef; gap: 8px; }
+  .login-install strong { font-size: .8125rem; color: #685276; font-weight: 500; }
+  .login-install .secondary { padding: 10px 12px; min-height: 43px; background: #fff; border-radius: 10px; color: #68448d; }
+  .auth-gated #auth-content { padding: 26px 24px 12px; background: #fff; }
+  .auth-gated #auth-content h2 { font-size: 28px; letter-spacing: -.8px; color: #34263f; }
+  .auth-gated #auth-content>p { font-size: .9375rem; color: #85718e; margin-bottom: 24px; }
+  .auth-gated input[type=email], .auth-gated input[type=text], .auth-gated .password-field input { min-height: 52px; background: #fcfbfe; border-radius: 10px; border-color: #dfd4e8; }
+  .auth-gated label.field { color: #594466; margin-top: 18px; }
+  .password-field button { min-width: 52px; min-height: 44px; }
+  .auth-gated .full-width { border-radius: 11px; min-height: 51px; }
+  .auth-gated .auth-note { margin-top: 17px!important; margin-bottom: 0; }
+  .auth-gated .forgot-password { margin: 0 auto 8px; min-height: 44px; }
+  .auth-gated .auth-privacy { font-size: .75rem!important; padding-top: 16px; margin-bottom: 0!important; }
+  .auth-gated .checkbox-label { font-size: .75rem; color: #8b7597; margin-top: 14px; }
+  .topbar { height: 68px; padding: 0 18px; gap: 12px; }
+  .mobile-brand { display: flex; font-size: 23px; color: #634482; padding: 0; gap: 5px; }
+  .mobile-brand .brand-mark { width: 31px; height: 31px; }
+  .breadcrumb { display: none; }
+  .breadcrumb:before { content: none; }
+  .top-stats { gap: 6px; }
+  .stat { padding: 7px; border: 0; font-size: .8125rem; gap: 4px; }
+  .stat b { font-size: .8125rem; }
+  .stat small { display: none; }
+  .workspace { padding: 25px 18px 20px; }
+  .page-heading .eyebrow { display: none; }
+  .page-heading h1 { font-size: 29px; letter-spacing: -1.2px; margin-top: 0; }
+  .page-heading p { font-size: .875rem; margin-top: 12px; }
+  .install-banner { padding: 12px; border-radius: 14px; }
+  .install-mark { width: 35px; height: 37px; background: transparent; }
+  .install-banner .secondary { margin-top: 2px; }
+  .hero { min-height: 280px; border-radius: 17px; }
+  .hero-copy { padding: 23px 0 23px 20px; }
+  .hero h2 { font-size: 24px; }
+  .hero .pill { padding: 0; border: 0; background: transparent; letter-spacing: .8px; }
+  .hero p { font-size: .875rem; }
+  .hero-caption { display: none; }
+  .hero-art { width: 33%; min-width: 102px; }
+  .lumi-large { width: 158px; height: 158px; }
+  .hello-bubble { display: none; }
+  .mascot-shadow { bottom: 45px; }
+  .quick-stats { margin: 14px 0 26px; }
+  .quick-stats>div { border-radius: 11px; padding: 11px 8px; }
+  .quick-stats small { font-size: .6875rem; }
+  .quick-icon { font-size: 18px; width: 26px; height: 28px; background: transparent; }
+  .journey-heading h2 { font-size: 19px; }
+  .unit { border-radius: 15px; }
+  .unit-header { padding: 18px 14px; }
+  .unit-icon { width: 34px; height: 40px; }
+  .unit-header h3 { font-size: 15px; }
+  .unit-header p { font-size: .75rem; }
+  .lesson-label { box-shadow: none; border-radius: 10px; }
+  .nav-item { font-size: .6875rem; border-radius: 9px; min-height: 52px; }
+  .nav-icon { font-size: 21px; }
+}
+@media(max-width:360px) { .mobile-brand { font-size: 21px; } .mobile-brand .brand-mark { width: 28px; height: 28px; } .topbar { padding: 0 14px; gap: 7px; } }
