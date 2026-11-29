@@ -1,17 +1,19 @@
 (() => {
   let installPrompt = null;
-  const button = document.querySelector('#install-button');
+  const buttons = [...document.querySelectorAll('[data-install]')];
   const dialog = document.querySelector('#install-dialog');
   const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   function updateInstall() {
-    button.textContent = isInstalled() ? 'Sudah terpasang' : 'Pasang aplikasi';
-    button.disabled = isInstalled();
+    buttons.forEach(button=>{
+      button.textContent = isInstalled() ? 'Sudah terpasang' : 'Pasang aplikasi';
+      button.disabled = isInstalled();
+    });
   }
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault(); installPrompt = event; updateInstall();
   });
   window.addEventListener('appinstalled', () => {installPrompt=null;updateInstall();});
-  button.addEventListener('click', async () => {
+  async function install() {
     if (installPrompt) {
       const prompt = installPrompt; installPrompt = null;
       await prompt.prompt(); await prompt.userChoice; updateInstall(); return;
@@ -25,7 +27,8 @@
       if (local) instructions.insertAdjacentHTML('beforeend','<p class="info-box">Ini pratinjau di komputer. Untuk memasang di HP, buka alamat HTTPS versi online di HP-mu.</p>');
     }
     dialog.showModal();
-  });
+  }
+  buttons.forEach(button=>button.addEventListener('click',install));
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click',()=>document.getElementById(button.dataset.close).close()));
   function updateConnection(){document.querySelector('#connection-status').hidden=navigator.onLine;}
   window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);
