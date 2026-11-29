@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 require('esbuild').buildSync({entryPoints:[path.join(root,'src/cloud.js')],bundle:true,minify:true,format:'iife',platform:'browser',target:['es2020'],outfile:path.join(root,'cloud.bundle.js'),legalComments:'linked'});
 const output=path.join(root,'dist');
 fs.mkdirSync(output,{recursive:true});
-for(const file of ['index.html','style.css','refresh.css','auth.css','app.js','progress.js','pwa.js','auth.js','config.js','cloud.bundle.js','sw.js','manifest.webmanifest']){
+for(const file of ['index.html','style.css','refresh.css','auth.css','polish.css','app.js','progress.js','pwa.js','auth.js','config.js','cloud.bundle.js','sw.js','manifest.webmanifest']){
   fs.copyFileSync(path.join(root,file),path.join(output,file));
 }
 fs.cpSync(path.join(root,'icons'),path.join(output,'icons'),{recursive:true});

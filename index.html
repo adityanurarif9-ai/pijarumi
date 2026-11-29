@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="refresh.css">
   <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="polish.css">
   <script src="progress.js" defer></script>
   <script src="app.js" defer></script>
   <script src="pwa.js" defer></script>
@@ -37,6 +38,23 @@
       <path d="M91 105Q100 114 109 105" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
       <ellipse cx="73" cy="103" rx="7" ry="4" fill="#b08cf0"/><ellipse cx="127" cy="103" rx="7" ry="4" fill="#b08cf0"/>
       <path d="M72 130L57 140M128 130L144 119" stroke="#574097" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="lumi-garden" viewBox="0 0 560 300">
+      <ellipse cx="280" cy="264" rx="238" ry="29" fill="#1f1930"/>
+      <path d="M51 250Q95 167 179 211Q213 144 307 201Q404 150 505 252Z" fill="#4a3c64"/>
+      <path d="M49 254Q160 205 276 242Q400 210 510 254Z" fill="#716083"/>
+      <ellipse cx="280" cy="256" rx="85" ry="16" fill="#c8e894"/>
+      <ellipse cx="280" cy="256" rx="59" ry="9" fill="#a9cd70"/>
+      <path d="M383 248Q409 231 430 252M394 250Q401 211 416 214M416 251Q429 222 444 228" fill="none" stroke="#c0de91" stroke-width="8" stroke-linecap="round"/>
+      <path d="M113 252Q102 221 89 227M117 250Q120 214 134 215" fill="none" stroke="#baa0dc" stroke-width="7" stroke-linecap="round"/>
+      <rect x="130" y="220" width="57" height="14" rx="5" fill="#bba0df" transform="rotate(-9 130 220)"/>
+      <rect x="133" y="235" width="57" height="14" rx="5" fill="#d5eaa7" transform="rotate(3 133 235)"/>
+      <rect x="139" y="225" width="41" height="4" rx="2" fill="#e6d8f7" transform="rotate(-9 139 225)"/>
+      <use href="#lumi" x="180" y="34" width="215" height="215"/>
+      <path d="m95 97 5 11 12 4-12 4-5 12-4-12-12-4 12-4zM440 77l5 12 12 4-12 4-5 12-4-12-12-4 12-4z" fill="#d4eb9c"/>
+      <path d="m170 50 3 7 7 2-7 3-3 7-2-7-7-3 7-2zM400 161l3 7 7 2-7 3-3 7-2-7-7-3 7-2z" fill="#c3a8eb"/>
+      <circle cx="126" cy="163" r="3" fill="#a38cbd"/><circle cx="405" cy="41" r="3" fill="#a38cbd"/>
+      <path d="M335 36q12-15 24-4M62 196q9-12 19-3" stroke="#79618e" stroke-width="3" fill="none" stroke-linecap="round"/>
     </symbol>
   </defs></svg>
   <aside class="sidebar">
@@ -77,6 +95,6 @@
   <dialog id="lesson-dialog" aria-labelledby="lesson-title"><div class="lesson-shell"><div class="quiz-top"><button id="close-lesson" class="close-button" aria-label="Tutup pelajaran">×</button><div class="quiz-progress"><div id="quiz-progress-fill"></div></div><span id="question-counter"></span></div><div id="quiz-content"></div><div id="feedback" role="status" aria-live="polite"></div><div class="quiz-bottom"><span id="quiz-hint">Nggak perlu buru-buru. Kamu bisa!</span><button id="check-answer" class="primary">Periksa jawaban</button></div></div></dialog>
   <div id="toast" class="toast" role="status"></div>
   <dialog id="install-dialog" class="small-dialog" aria-labelledby="install-title"><button class="dialog-close" data-close="install-dialog" aria-label="Tutup panduan instal">×</button><span class="dialog-symbol">✳</span><h2 id="install-title">Bawa pijarmu ke mana saja.</h2><p>Belajar dari layar utama, tanpa membuka tab baru.</p><div id="install-instructions"></div><button class="primary full-width" data-close="install-dialog">Mengerti</button></dialog>
-  <dialog id="auth-dialog" class="small-dialog" aria-labelledby="auth-title"><button class="dialog-close" data-close="auth-dialog" aria-label="Tutup akun">×</button><section class="auth-intro" aria-label="Selamat datang di Pijarumi"><a class="brand" href="./"><span class="brand-spark">✳</span> pijarumi<span class="brand-dot">.</span></a><div class="auth-intro-copy"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>A little practice.<br><span>A brighter you.</span></h1><p>Satu akun, banyak petualangan kecil.<br>Bahasa Inggris jadi lebih dekat bersama Lumi.</p><svg role="img" aria-label="Lumi, teman belajar bahasa Inggrismu"><use href="#lumi"/></svg><span class="auth-intro-caption">SMALL STEPS. BIG GLOW. ✦</span></div><small>5 menit sehari untuk dirimu.</small></section><div id="auth-content"><p role="status">Menyiapkan ruang belajarmu…</p></div></dialog>
+  <dialog id="auth-dialog" class="small-dialog" aria-labelledby="auth-title"><button class="dialog-close" data-close="auth-dialog" aria-label="Tutup akun">×</button><section class="auth-intro" aria-label="Selamat datang di Pijarumi"><div class="auth-panel-top"><span class="brand" aria-label="Pijarumi"><span class="brand-spark">✳</span> pijarumi<span class="brand-dot">.</span></span><span class="auth-panel-tag">English, made brighter.</span></div><div class="auth-intro-copy"><span class="eyebrow">SMALL STEPS. BIG GLOW.</span><h1>Mulai kecil.<br><span>Bersinar lebih jauh.</span></h1><p>Bahasa Inggris nggak harus terasa jauh.<br>Belajar sedikit, rayakan setiap kemajuan.</p><div class="lumi-world"><span class="floating-word word-hello">hello!<small>awal cerita baru</small></span><svg viewBox="0 0 560 300" role="img" aria-label="Lumi di taman petualangan bahasa Inggris"><use href="#lumi-garden"/></svg><span class="floating-word word-glow">glow ✦<small>bersinar, seperti kamu</small></span></div><div class="auth-features"><span><i>✓</i> Belajar 5 menit</span><span><i>✦</i> Kumpulkan XP</span><span><i>♡</i> Tumbuh tiap hari</span></div></div><small>Sepotong rasa ingin tahu. Banyak kemungkinan baru.</small></section><div id="auth-content"><p role="status">Menyiapkan ruang belajarmu…</p></div></dialog>
 </body>
 </html>

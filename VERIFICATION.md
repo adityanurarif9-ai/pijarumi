@@ -24,6 +24,8 @@ The project security advisor reported no findings on `pijarumi_events`. It also 
 
 The refreshed desktop dashboard, account dialog, sign-up form, and real Supabase invalid-login response were checked. A known-invalid test login correctly showed an Indonesian error without authenticating. Earlier quiz grading and persistence were checked, and the new progress store is covered by automated tests.
 
+The 2026-11-29 visual refresh adds a local SVG Lumi garden, a dark welcome panel, roomier form controls, and revised learning cards through `polish.css`. Build, syntax checks, and all 14 existing tests passed. The local preview returned HTTP 200, but the browser automation service timed out twice before a visual inspection was available. Desktop/mobile screenshot QA for this latest styling pass remains unverified.
+
 ## Authentication redirect configuration
 
 On 2026-11-28, the production URL `https://adityanurarif9-ai.github.io/pijarumi/` and local URL `http://127.0.0.1:5187/` were added through the Supabase dashboard. The dashboard confirmed “Successfully added 2 URLs” and showed three allowed URLs in total. The existing Saku_Pintar Site URL and redirect URL were preserved.
