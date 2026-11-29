@@ -11,6 +11,7 @@ Run `npm ci`, `npm run build`, `npm run check`, and `npm test`.
 - Syntax checks cover the application, authentication, progress store, PWA controller, service worker, and local server.
 - Entry-flow tests cover login-first rendering, preventing dismissal before login, restoring a signed-in session, returning to login on sign-out, and opening password recovery before the dashboard.
 - Verification tests cover rejecting unconfirmed sessions, holding signup at the email-verification screen even if a session is returned, unconfirmed-login guidance, and the password-reset email redirect. Email delivery itself is not simulated as a successful real delivery.
+- Install controls are tested before authentication, including native install prompts, Android/iPhone help, and installed-state labels on both buttons. Welcome-dialog tests verify that it appears after verified sign-in, can be skipped, closes on logout, and does not replay on token refresh.
 
 ## Backend checks performed
 
@@ -25,6 +26,8 @@ The project security advisor reported no findings on `pijarumi_events`. It also 
 The refreshed desktop dashboard, account dialog, sign-up form, and real Supabase invalid-login response were checked. A known-invalid test login correctly showed an Indonesian error without authenticating. Earlier quiz grading and persistence were checked, and the new progress store is covered by automated tests.
 
 The 2026-11-29 visual refresh adds a local SVG Lumi garden, a dark welcome panel, roomier form controls, and revised learning cards through `polish.css`. Build, syntax checks, and all 14 existing tests passed. The local preview returned HTTP 200, but the browser automation service timed out twice before a visual inspection was available. Desktop/mobile screenshot QA for this latest styling pass remains unverified.
+
+During the subsequent installation update, browser access recovered. Desktop and 390×844 mobile login screenshots were checked, including the Lumi garden and the install button above the login form. The install-help dialog opened successfully while the login dialog remained active, showing Android and iPhone instructions. The expanded suite has 17 passing tests. Native installation on a physical phone and the visual animation after a real sign-in remain manual checks; welcome-dialog state transitions are covered by tests.
 
 ## Authentication redirect configuration
 

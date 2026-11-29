@@ -2,6 +2,15 @@
   'use strict';
   const dialog=document.querySelector('#auth-dialog');
   const content=document.querySelector('#auth-content');
+  const welcomeDialog=document.querySelector('#welcome-dialog');
+  let welcomeTimer;
+  function closeWelcome(){clearTimeout(welcomeTimer);if(welcomeDialog.open)welcomeDialog.close();}
+  function showWelcome(){
+    closeWelcome();welcomeDialog.showModal();
+    welcomeTimer=setTimeout(closeWelcome,3200);
+  }
+  document.querySelector('#welcome-continue').addEventListener('click',closeWelcome);
+  welcomeDialog.addEventListener('close',()=>clearTimeout(welcomeTimer));
   const config=window.PIJARUMI_CONFIG||{};
   const emailRedirectTo=new URL('./',location.href).href;
   let client=null,user=null,mode='login',busy=false,importGuest=false;
@@ -96,18 +105,20 @@
         await setUser(null);renderAuth();
       }else{
         const result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;
-        if(result.data.session&&result.data.user?.email_confirmed_at){await setUser(result.data.user,importGuest);dialog.close();window.pijarumi.notify('Selamat datang! Pijarmu siap dilanjutkan.');}
+        if(result.data.session&&result.data.user?.email_confirmed_at){await setUser(result.data.user,importGuest,true);dialog.close();}
         else{verificationEmail=email;mode='verify';await setUser(null);renderAuth();}
       }
     }catch(error){if(generation===accountGeneration){if(error?.code==='email_not_confirmed'){verificationEmail=email;mode='verify';renderAuth();}else message(friendlyError(error),true);}}
     finally{signupInProgress=false;busy=false;const current=document.querySelector('#auth-submit');if(current){current.disabled=!client;current.textContent={login:'Masuk',signup:'Buat akun',reset:'Kirim tautan pemulihan',recovery:'Simpan kata sandi'}[mode];}}
   }
-  async function setUser(next,carry=false){
+  async function setUser(next,carry=false,celebrate=false){
     if(next&&!next.email_confirmed_at){verificationEmail=next.email||verificationEmail;mode='verify';next=null;}
     const nextId=next?.id||'guest';const changed=nextId!==window.pijarumi.getAccount();
     user=next||null;
     if(changed){accountGeneration++;window.pijarumi.switchAccount(nextId,carry);}
-    updateProfile();updateAccess();if(!user)renderAuth();if(user)await sync();
+    updateProfile();updateAccess();if(!user){closeWelcome();renderAuth();}
+    if(user&&changed&&celebrate&&mode!=='recovery')showWelcome();
+    if(user)await sync();
   }
   async function logout(){
     if(busy)return;
@@ -165,7 +176,7 @@
         if(event==='PASSWORD_RECOVERY'){
           mode='recovery';await setUser(session?.user||null);renderAuth();if(!dialog.open)dialog.showModal();
         }else if(['SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED','INITIAL_SESSION'].includes(event)){
-          await setUser(session?.user||null,importGuest);importGuest=false;
+          await setUser(session?.user||null,importGuest,event==='SIGNED_IN');importGuest=false;
           if(dialog.open&&event==='SIGNED_OUT')renderAuth();
         }
       },0);

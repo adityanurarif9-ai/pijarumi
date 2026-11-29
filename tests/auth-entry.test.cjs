@@ -18,7 +18,7 @@ function app(options={}){
     signInWithPassword:async()=>({data:{session:null},error:{code:'email_not_confirmed'}}),
     resetPasswordForEmail:async(email,opts)=>{requests.push({email,...opts});return {error:null};}
   };
-  const context={console,URL,navigator:{onLine:true},location:{href:'https://example.com/pijarumi/?source=installed'},setTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:{createClient:()=>({auth,from:()=>query})},pijarumi:{getAccount:()=>account,switchAccount:id=>{account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
+  const context={console,URL,navigator:{onLine:true},location:{href:'https://example.com/pijarumi/?source=installed'},setTimeout,clearTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:{createClient:()=>({auth,from:()=>query})},pijarumi:{getAccount:()=>account,switchAccount:id=>{account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../auth.js'),'utf8'),context);
   return {element,requests,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
 }
@@ -26,6 +26,13 @@ test('logged-out visitors see login first and cannot dismiss it with Escape',()=
   const a=app();assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);
   assert.match(a.element('#auth-content').innerHTML,/Welcome back, you/);
   let prevented=false;a.element('#auth-dialog').events.cancel({preventDefault:()=>{prevented=true;}});assert.equal(prevented,true);
+});
+test('welcome appears on verified sign-in, can be skipped, and does not replay on refresh',async()=>{
+  const a=app();const session={user:{id:'learner',email:'learner@example.com',email_confirmed_at:'2026-11-28T00:00:00Z'}};
+  await a.emit('SIGNED_IN',session);assert.equal(a.element('#welcome-dialog').open,true);
+  a.element('#welcome-continue').events.click();assert.equal(a.element('#welcome-dialog').open,false);
+  await a.emit('TOKEN_REFRESHED',session);assert.equal(a.element('#welcome-dialog').open,false);
+  await a.emit('SIGNED_OUT',null);assert.equal(a.gated(),true);assert.equal(a.element('#welcome-dialog').open,false);
 });
 test('a restored session opens learning; signing out returns to login',async()=>{
   const a=app();await a.emit('INITIAL_SESSION',{user:{id:'learner',email:'learner@example.com',email_confirmed_at:'2026-11-28T00:00:00Z'}});

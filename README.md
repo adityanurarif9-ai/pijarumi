@@ -15,6 +15,7 @@
 - Progres masing-masing akun dipisahkan. Progres tamu dari versi terdahulu tetap bisa dibawa ke akun lewat pilihan saat login.
 - Hasil latihan offline disimpan sebagai event dengan UUID; sinkronisasi menggabungkan event tanpa menghitung ulang event yang sama.
 - PWA dengan manifest, ikon, mode standalone, dan cache materi offline. Pengucapan mengikuti ketersediaan suara perangkat.
+- Tombol Pasang aplikasi tersedia sejak halaman login. Android memakai prompt instal saat browser mendukungnya; iPhone dan browser lain mendapat petunjuk pemasangan. Setelah login terverifikasi, Lumi menyambut dengan animasi yang bisa dilewati dan menghormati reduced motion.
 
 ## Menjalankan di komputer
 
