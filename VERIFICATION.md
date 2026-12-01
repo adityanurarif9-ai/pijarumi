@@ -42,3 +42,11 @@ The Auth settings endpoint confirms that email login is enabled, signup is enabl
 - Complete an actual email verification and successful login using your own account; credentials are entered by the account owner.
 - Install on a physical Android/iPhone and test airplane-mode reopening after the first online load. Installation prompts differ by browser.
 - Verify actual inbox delivery with your own address. Custom SMTP is configured, but provider acceptance, recipient delivery, and spam placement have not been tested by sending real emails.
+
+## Responsive design refinement — 2026-12-01
+
+- Added a consistent inline SVG icon set for navigation, lesson nodes, and learning facts. Kept the firefly brand.
+- Refined login cards, install entry, text contrast, lesson paths, and answer selection states. Service-worker shell bumped to v9.
+- Browser QA: login at 390 × 844 and 1440 × 960; checked 320px login width (document scroll width equals viewport width). Install help opens from login.
+- Dashboard and quiz appearance checked at 390px and desktop using an isolated local UI fixture with auth script omitted; the fixture is not included in production. Selecting Halo and checking the answer produced the correct feedback.
+- Authentication and cloud data flows were not exercised with a real account during this visual-only change. Existing automated auth/install/progress/PWA tests: 17 passed; syntax check and production build passed.
